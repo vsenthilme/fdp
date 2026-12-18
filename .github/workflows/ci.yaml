@@ -32,4 +32,4 @@ jobs:
           echo "Checking token injection: $DEPLOY_TOKEN"
 
       - name: Run pytest
-        run: pytest -v
+        run: python -m pytest -v
