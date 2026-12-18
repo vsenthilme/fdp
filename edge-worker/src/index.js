@@ -1,4 +1,4 @@
-const VERSION = '1.0.0'; // Cached on warm isolate reuse
+const VERSION = '2.0.0'; // Cached on warm isolate reuse
 
 export default {
   async fetch(request, env) {
