@@ -28,7 +28,8 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Verify secret masking
-        run: echo "Checking token injection: $DEPLOY_TOKEN"
+        run: |
+          echo "Checking token injection: $DEPLOY_TOKEN"
 
       - name: Run pytest
         run: pytest -v
