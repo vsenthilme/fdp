@@ -34,7 +34,7 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Lint and Run Tests
-        run: ruff check . && pytest -v
+        run: ruff check . && python -m pytest -v
 
       - name: Smoke-test Mock AWS (LocalStack S3 & SQS)
         env:
