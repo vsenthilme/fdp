@@ -33,7 +33,7 @@ jobs:
         run: ruff check .
 
       - name: Automated Tests (pytest)
-        run: pytest -v
+        run: python -m pytest -v
 
   deploy_public:
     needs: verify
