@@ -1,0 +1,49 @@
+name: FastAPI CI/CD Pipeline
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ['3.11', '3.12']
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Static Linting (ruff)
+        run: ruff check .
+
+      - name: Automated Tests (pytest)
+        run: python -m pytest -v
+
+  deploy_public:
+    needs: verify
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger No-Card Public Deploy Webhook
+        run: |
+          if [ -n "${{ secrets.DEPLOY_HOOK_URL }}" ]; then
+            curl -fsSL -X POST "${{ secrets.DEPLOY_HOOK_URL }}"
+          else
+            echo "No DEPLOY_HOOK_URL set — simulating successful production deploy!"
+          fi
